@@ -1,0 +1,30 @@
+services:
+  nextjs:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: nextjs
+    restart: unless-stopped
+
+    environment:
+      NODE_ENV: "production"
+      PORT: "3000"
+      NEXT_PUBLIC_API_BASE_URL: "https://api.alteride.net" # go through Traefik
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.next.rule=Host(`alteride.net`)"
+      - "traefik.http.routers.next.entrypoints=websecure"
+      - "traefik.http.routers.next.tls=true"
+
+      # Internal container port for Next.js
+      - "traefik.http.services.next.loadbalancer.server.port=3000"
+
+    networks:
+      - appnet
+      - web
+
+networks:
+  appnet:
+  web:
+    external: true

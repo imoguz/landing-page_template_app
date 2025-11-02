@@ -1,0 +1,37 @@
+/* Ant Design Overrides*/
+.ant-modal,
+.ant-modal *,
+.ant-btn,
+.ant-row,
+.ant-col,
+.ant-typography {
+  font-family: var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif !important;
+}
+
+.quote .ant-form-item-vertical .ant-form-item-label {
+  padding: 0 0 2px !important;
+}
+
+.quote .ant-form-item {
+  margin-bottom: 12px;
+}
+
+.faq-section .ant-collapse > .ant-collapse-item > .ant-collapse-header {
+  padding: 20px 16px !important;
+}
+
+@media (max-width: 768px) {
+  .faq-section .ant-collapse > .ant-collapse-item > .ant-collapse-header {
+    padding: 8px 16px !important;
+  }
+}
+
+.ant-layout-header {
+  line-height: 0;
+}
+
+.tcs-card .ant-upload-list-item-container,
+.tcs-card .ant-upload-select {
+  width: 100% !important;
+}

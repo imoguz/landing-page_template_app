@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Box-sizing reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Improve text rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove tap highlight on mobile */
+body,
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom Scrollbar*/
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Image gallery swipper navigation button size */
+.image-gallery .swiper-button-next,
+.image-gallery .swiper-button-prev {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+/* Custom shadows */
+.custom-shadow-1 {
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+    rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
+.custom-shadow-2 {
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+    rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+.custom-shadow-3 {
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.custom-shadow-4 {
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+.custom-shadow-5 {
+  box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+}
+
+/* HeroCards */
+.perspective {
+  perspective: 1000px;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotateX-180 {
+  transform: rotateX(180deg);
+}
+
+/* review swiper */
+
+.review-bullet {
+  width: 10px;
+  height: 10px;
+  background: #d1d5db;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.review-bullet-active {
+  width: 30px;
+  background: #2563eb;
+  border-radius: 10px;
+  opacity: 1;
+}
+
+.swiper-pagination {
+  position: relative;
+  margin-top: 2rem;
+  gap: 0 30px;
+}
+
+/* get in touch section */
+.quote-grid-row {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 30px 10px;
+}
+
+.quote-grid-col-1 {
+  grid-column: span 7;
+}
+.quote-grid-col-2 {
+  grid-column: span 9;
+}
+.quote-grid-col-3 {
+  grid-column: span 8;
+}
+
+@media (max-width: 1024px) {
+  .quote-grid-col-1 {
+    grid-column: span 24;
+  }
+  .quote-grid-col-2 {
+    grid-column: span 13;
+  }
+  .quote-grid-col-3 {
+    grid-column: span 11;
+  }
+}
+
+@media (max-width: 640px) {
+  .quote-grid-col-1 {
+    grid-column: span 24;
+  }
+  .quote-grid-col-2 {
+    grid-column: span 24;
+  }
+  .quote-grid-col-3 {
+    grid-column: span 24;
+  }
+}
+
+.divider-style {
+  border-color: #5ea1ff !important;
+  color: #1e7cff !important;
+}
